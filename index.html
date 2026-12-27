@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch the Call — Missed-call SMS text-back for Australian tradies</title>
+  <meta name="description" content="Catch the Call answers missed calls with an instant SMS and helps Australian tradespeople qualify leads and book quotes. Operated by DALY (WA) PTY LTD, Perth.">
+  <style>
+    :root {
+      --navy: #0f1c2e;
+      --slate: #1b2a41;
+      --slate-2: #24364f;
+      --ink: #142033;
+      --muted: #5c6b7e;
+      --paper: #f6f4ef;
+      --card: #ffffff;
+      --amber: #e8a317;
+      --amber-deep: #c4840a;
+      --line: #e4dfd4;
+      --ok: #1f7a4d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      background: var(--navy);
+      color: #f4f1ea;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 3px solid var(--amber);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--amber);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #d7deea; font-size: 0.95rem; }
+    nav a:hover { color: #fff; }
+    .btn {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 0;
+    }
+    .btn:hover { background: #f0b53a; }
+    .btn-ghost {
+      background: transparent;
+      color: #f4f1ea;
+      border: 1px solid #4a5d78;
+    }
+    .hero {
+      background:
+        radial-gradient(900px 380px at 90% -10%, rgba(232, 163, 23, 0.22), transparent 60%),
+        linear-gradient(180deg, var(--navy), var(--slate));
+      color: #f7f4ee;
+      padding: 72px 0 64px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      max-width: 16ch;
+    }
+    .lead { font-size: 1.15rem; color: #d5deea; max-width: 58ch; margin: 0 0 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .trades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 0;
+      list-style: none;
+    }
+    .trades li {
+      border: 1px solid #3c4f6b;
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: #e7edf6;
+      font-size: 0.9rem;
+    }
+    section { padding: 64px 0; }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+    }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
+    .steps, .plans, .contact-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .plans { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 28, 46, 0.04);
+    }
+    .num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: #3d4c60; }
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 8px 0 2px;
+    }
+    .price span { font-size: 1rem; font-weight: 650; color: var(--muted); }
+    .setup { color: var(--ink); font-weight: 650; margin: 0 0 12px; }
+    ul.feat { margin: 12px 0 0; padding-left: 18px; color: #334155; }
+    ul.feat li { margin: 6px 0; }
+    .featured { border-color: var(--amber); box-shadow: 0 10px 28px rgba(232, 163, 23, 0.16); }
+    .tag {
+      display: inline-block;
+      background: #fff4d8;
+      color: #8a5a00;
+      font-size: 0.78rem;
+      font-weight: 750;
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+    .note { margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
+    .contact {
+      background: var(--navy);
+      color: #f4f1ea;
+    }
+    .contact .sub { color: #c5d0df; }
+    .contact-grid { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+    .contact a.big {
+      display: block;
+      text-decoration: none;
+      background: var(--slate-2);
+      border: 1px solid #3a4d68;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .contact a.big strong { display: block; color: var(--amber); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    footer {
+      background: #0b1524;
+      color: #c9d3e0;
+      padding: 36px 0 28px;
+      font-size: 0.92rem;
+    }
+    footer h2 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+    footer p { margin: 0 0 12px; }
+    .legal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .fine { border-top: 1px solid #24344c; margin-top: 8px; padding-top: 14px; color: #9aabbf; }
+    @media (max-width: 800px) {
+      .steps, .plans, .contact-grid, .legal-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+      .hero { padding: 48px 0 44px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">C</span> Catch the Call</a>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact">Book a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">For Australian tradespeople</p>
+        <h1>Missed the call? We text them back.</h1>
+        <p class="lead">Catch the Call sends an instant SMS when you miss a call, qualifies the lead, and helps you book the quote — so jobs don’t go to the tradie who answered first.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Get started / Book a demo</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
+        <ul class="trades" aria-label="Trades we serve">
+          <li>Plumbing</li>
+          <li>Electrical</li>
+          <li>Air-conditioning</li>
+          <li>Reticulation</li>
+          <li>Roofing</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps from missed call to booked quote</h2>
+        <p class="sub">Set up once. After that, missed calls get a reply while you’re on the tools.</p>
+        <div class="steps">
+          <article class="card">
+            <div class="num">1</div>
+            <h3>A call goes unanswered</h3>
+            <p>You’re on a job, driving, or after hours. The customer rings and you can’t pick up.</p>
+          </article>
+          <article class="card">
+            <div class="num">2</div>
+            <h3>We text them straight back</h3>
+            <p>Catch the Call sends an instant SMS, asks what they need, and captures the job details.</p>
+          </article>
+          <article class="card">
+            <div class="num">3</div>
+            <h3>You get a qualified lead</h3>
+            <p>Follow-up keeps the conversation moving so you can quote, book, or call back with the details in hand.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="padding-top: 0;">
+      <div class="wrap">
+        <p class="eyebrow">Pricing</p>
+        <h2>Simple monthly plans in AUD</h2>
+        <p class="sub">Prices are in Australian dollars and exclude GST. Month-to-month. No lock-in contract.</p>
+        <div class="plans">
+          <article class="card">
+            <h3>Text-Back Plan</h3>
+            <p class="price">A$197 <span>/ month</span></p>
+            <p class="setup">+ A$297 one-time setup</p>
+            <p>For tradies who want every missed call answered by SMS.</p>
+            <ul class="feat">
+              <li>Instant missed-call SMS reply</li>
+              <li>Lead qualification</li>
+              <li>Automated follow-up</li>
+            </ul>
+          </article>
+          <article class="card featured">
+            <span class="tag">Includes call answering</span>
+            <h3>AI Answer Plan</h3>
+            <p class="price">A$397 <span>/ month</span></p>
+            <p class="setup">+ A$497 one-time setup</p>
+            <p>For businesses that want calls answered around the clock.</p>
+            <ul class="feat">
+              <li>24/7 AI call answering</li>
+              <li>Missed-call text-back</li>
+              <li>Job intake and quote booking</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">All prices exclude GST. Setup fees cover onboarding and configuration.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Get started</p>
+          <h2>Book a demo</h2>
+          <p class="sub">Tell us your trade and how you handle missed calls today. We’ll walk you through setup and which plan fits.</p>
+          <p>Catch the Call is operated by DALY (WA) PTY LTD in Perth, Western Australia.</p>
+        </div>
+        <div>
+          <a class="big" href="mailto:gladedomino73@mail.grokbot.com">
+            <strong>Email</strong>
+            gladedomino73@mail.grokbot.com
+          </a>
+          <a class="big" href="tel:+61455990584">
+            <strong>Phone</strong>
+            +61 455 990 584
+          </a>
+          <a class="btn" href="mailto:gladedomino73@mail.grokbot.com?subject=Catch%20the%20Call%20demo">Email to book a demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="legal-grid">
+        <div>
+          <h2>Business details</h2>
+          <p>Catch the Call is a trading name of DALY (WA) PTY LTD.</p>
+          <p>Legal entity: DALY (WA) PTY LTD · ABN 90 139 843 057 · ACN 139 843 057 · Gnangara, Perth WA 6077, Australia</p>
+        </div>
+        <div>
+          <h2>Cancellation &amp; refund policy</h2>
+          <p>Month-to-month service. Cancel anytime with 7 days’ notice before the next billing date. Setup fees cover onboarding and configuration and are non-refundable once setup begins, subject to Australian Consumer Law.</p>
+          <h2>Privacy</h2>
+          <p>We collect only business contact and call-intake details needed to deliver missed-call and quoting services.</p>
+        </div>
+      </div>
+      <p class="fine">© 2026 DALY (WA) PTY LTD. Catch the Call. Perth, Western Australia.</p>
+    </div>
+  </footer>
+</body>
+</html>
